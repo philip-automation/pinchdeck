@@ -195,8 +195,9 @@ def drag():
     loop('drag', f, [500] + [33] * (len(f) - 2) + [1100], (360, 130, 1560, 805))
 
 
-def still(src, dst, width=1600):
-    im = load(src).resize((width, width * 9 // 16), Image.LANCZOS)
+def still(src, dst, width=1600, box=(0, 0, 1920, 1080)):
+    im = load(src).crop(box)
+    im = im.resize((width, width * im.height // im.width), Image.LANCZOS)
     im.putalpha(rounded(im.size, 24))
     im.save(os.path.join(OUT, dst), quality=90, method=6)
 
@@ -250,8 +251,8 @@ if __name__ == '__main__':
     drag()
     f = reel('new')
     loop('new-app', f, [700] + [33] * (len(f) - 2) + [1600], (80, 0, 1280, 675))
-    still('settings.png', 'settings.webp')
-    still('apps.png', 'apps.webp')
+    still('settings.png', 'settings.webp', 1680, (400, 225, 1520, 855))
+    still('apps.png', 'apps.webp', 1200, (380, 150, 1540, 930))
     still('grid.png', 'grid.webp', 1920)
     walls()
     for p in ('install', 'done'):
