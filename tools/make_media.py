@@ -243,6 +243,30 @@ def social():
     im.save(os.path.join(OUT, 'social.png'), optimize=True)
 
 
+def button(text, dst):
+    """The download button of the README, in the colours of the setup window."""
+    s, h, pad = 2, 112, 64                                        # drawn twice as large, shown at half size
+    f = font(40, True)
+    tw = int(f.getlength(text))
+    w = tw + pad * 2 + 62
+    stops = [(0, (122, 92, 255)), (.55, (199, 80, 232)), (1, (255, 112, 146))]
+    strip = Image.new('RGB', (w, 1))
+    for x in range(w):
+        k = x / (w - 1)
+        (p, a), (q, b) = next((l, r) for l, r in zip(stops, stops[1:]) if k <= r[0])
+        strip.putpixel((x, 0), tuple(int(m + (n - m) * (k - p) / (q - p)) for m, n in zip(a, b)))
+    im = strip.resize((w, h)).convert('RGBA')
+    d = ImageDraw.Draw(im)
+    x, y = pad - 6, h // 2
+    d.line([(x + 18, y - 22), (x + 18, y + 8)], fill='white', width=6)
+    d.line([(x + 4, y - 5), (x + 18, y + 9), (x + 32, y - 5)], fill='white', width=6, joint='curve')
+    d.line([(x + 1, y + 23), (x + 35, y + 23)], fill='white', width=6)
+    d.text((pad + 56, h // 2), text, font=f, fill='white', anchor='lm')
+    im.putalpha(rounded((w, h), 30))
+    im.save(os.path.join(OUT, dst), optimize=True)
+    print(dst, im.size)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     pinch()
@@ -258,3 +282,5 @@ if __name__ == '__main__':
     for p in ('install', 'done'):
         Image.open(os.path.join(SRC, 'setup-%s-en.png' % p)).convert('RGBA').resize((810, 900), Image.LANCZOS).save(os.path.join(OUT, 'setup-%s.webp' % p), quality=90, method=6)
     social()
+    button('Download for Windows', 'download.png')
+    button('Скачать для Windows', 'download-ru.png')

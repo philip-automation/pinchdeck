@@ -7,7 +7,7 @@
 **Launchpad for Windows.**<br>
 Every app you have, one pinch away.
 
-[![Download](https://img.shields.io/github/v/release/philip-automation/pinchdeck?label=Download&style=for-the-badge&color=7A5CFF&logo=windows11&logoColor=white)](https://github.com/philip-automation/pinchdeck/releases/latest/download/Pinchdeck.exe)
+<a href="https://github.com/philip-automation/pinchdeck/releases/latest/download/Pinchdeck.exe"><img src="docs/download.png" height="56" alt="Download for Windows"></a>
 
 [![Build](https://img.shields.io/github/actions/workflow/status/philip-automation/pinchdeck/build.yml?label=build&color=2db56a)](https://github.com/philip-automation/pinchdeck/actions/workflows/build.yml)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-3f8cff)

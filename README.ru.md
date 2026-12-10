@@ -7,7 +7,7 @@
 **Launchpad для Windows.**<br>
 Все программы — одним щипком.
 
-[![Скачать](https://img.shields.io/github/v/release/philip-automation/pinchdeck?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C&style=for-the-badge&color=7A5CFF&logo=windows11&logoColor=white)](https://github.com/philip-automation/pinchdeck/releases/latest/download/Pinchdeck.exe)
+<a href="https://github.com/philip-automation/pinchdeck/releases/latest/download/Pinchdeck.exe"><img src="docs/download-ru.png" height="56" alt="Скачать для Windows"></a>
 
 [English](README.md)
 
