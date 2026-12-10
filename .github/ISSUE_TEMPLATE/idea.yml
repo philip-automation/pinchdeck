@@ -1,0 +1,10 @@
+name: An idea
+description: Something Pinchdeck should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do, and what is in the way today?
+    validations:
+      required: true

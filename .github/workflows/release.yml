@@ -1,0 +1,32 @@
+# Push a tag like v1.2.0: builds, tests and publishes the release, with proof of where the file was built.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        shell: pwsh
+        run: |
+          ./build.ps1 -Test
+          $built = (Get-Item bin/Pinchdeck.exe).VersionInfo.FileVersion -replace '\.0$'
+          if ("v$built" -ne $env:GITHUB_REF_NAME) { throw "The tag is $env:GITHUB_REF_NAME, the program says $built." }
+          "$((Get-FileHash bin/Pinchdeck.exe -Algorithm SHA256).Hash.ToLower())  Pinchdeck.exe" | Set-Content bin/SHA256.txt
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: bin/Pinchdeck.exe
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = "docs/releases/$env:GITHUB_REF_NAME.md"
+          if (Test-Path $notes) { gh release create $env:GITHUB_REF_NAME bin/Pinchdeck.exe bin/SHA256.txt --title "Pinchdeck $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file $notes }
+          else { gh release create $env:GITHUB_REF_NAME bin/Pinchdeck.exe bin/SHA256.txt --title "Pinchdeck $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes }

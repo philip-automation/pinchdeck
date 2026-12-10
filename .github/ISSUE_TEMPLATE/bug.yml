@@ -1,0 +1,29 @@
+name: Something is wrong
+description: A bug, a missing app, a gesture that does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press Win+R, type winver
+      placeholder: Windows 11, 25H2
+    validations:
+      required: true
+  - type: input
+    id: laptop
+    attributes:
+      label: Laptop model
+      description: Only for problems with the pinch
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "Optional: the last lines of %LOCALAPPDATA%\Pinchdeck\log.txt. Have a look before you paste, it may contain names of your apps."
+      render: text

@@ -1,0 +1,19 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        shell: pwsh
+        run: ./build.ps1 -Test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Pinchdeck
+          path: bin/Pinchdeck.exe

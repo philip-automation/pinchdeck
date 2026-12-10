@@ -1,0 +1,6 @@
+bin/
+*.user
+.vs/
+art/
+frames/
+__pycache__/
