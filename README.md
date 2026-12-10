@@ -90,7 +90,7 @@ The gear in the corner has everything: turn the **pinch** on or off, pick your o
 
 **The pinch also minimizes my windows.** Windows has its own four-finger gestures. On Windows 11 Pinchdeck asks for those touches while the pinch is on and does the usual swipes itself. Should both still react, open Windows **Settings → Bluetooth & devices → Touchpad → Four-finger gestures** and set the swipes to **Nothing**.
 
-**Does it keep running?** Yes, in the background, so that it opens at once. While it is hidden it does nothing and gives its memory back to Windows. A pinch does not open it over a game in exclusive full-screen mode.
+**Does it keep running?** Yes, in the background, so that it opens at once. While it is hidden it uses next to no processor time and about 10 MB of RAM. The prepared icons and pictures (some 300 MB) are handed to Windows, which can move them out of the way when something else needs the space. A pinch does not open it over a game in exclusive full-screen mode.
 
 **How do I remove it?** Like any app: **Settings → Apps → Installed apps → Pinchdeck → Uninstall**. Nothing stays behind.
 
